@@ -31,16 +31,19 @@ Observations are **REPORTED**: network reads of a public git remote and the Reko
 
 ## Maturity & horizon
 
-**This repo is young.** Observation start: `2026-07-16T20:33:37Z` (first commit); first published observation `2026-07-16T20:35:37Z`. Cadence: scheduled every 6h, offset ~3h from the engine's own schedule (`.github/workflows/observe.yml`), plus `workflow_dispatch` for manual runs. As of this writing the `observations` branch holds a handful of entries spanning under a day.
+The November 30, 2026 snapshot contains **544 observations** recorded from July 16 at 20:33 UTC through November 30 at 20:17 UTC. Every index row matched a distinct envelope. The repository’s Python verifier accepted all 544 observer signatures, verified the Rekor checkpoint notes and replayed all 544 recorded verdicts as `PREFIX_OK`. [Observation index at the measured commit](https://github.com/szl-holdings/szl-quant-witness/blob/c7ec1b80665f3ee08cff39ca7cf9e6e538e4eefa/OBSERVATIONS.md) · [Verifier at the measured revision](https://github.com/szl-holdings/szl-quant-witness/blob/8eed372faf84e8676b07f7829ed6024f86ac78dd/verify_observation.py)
 
-What that means, stated plainly:
+| UTC month | Verified observations |
+| --- | ---: |
+| July 16–31 | 62 |
+| August | 118 |
+| September | 120 |
+| October | 125 |
+| November 1–30 | 119 |
 
-- The cross-witness **signal** — a second vantage point independently re-deriving the same Rekor checkpoints and replaying the same consistency proof — strengthens with **observation history**, not with any single observation. One clean `PREFIX_OK` says the two vantage points agreed once; it says nothing about resilience to an outage, a delayed schedule, or a log event that only shows up between scheduled runs.
-- Until a meaningful horizon accumulates (weeks of unbroken cadence, multiple log-checkpoint growth cycles, at least one exercised failure path), this observer's output should be cited as **REPORTED single-operator corroboration** — a second script, key, and schedule inside the same GitHub org and under the same maintainer — **not independent third-party verification**. Both repos still share one operator; that is stated in every observation (`limits[]`) and in `szl-quant`'s own README, and this section does not relax it.
-- No amount of elapsed time upgrades this into proof of anything beyond what the RFC 6962 math itself proves (checkpoint signatures, inclusion, consistency). It only makes the *absence of a missed or failed observation* more informative — a long, unbroken run of `PREFIX_OK`/`ROOTS_EQUAL` with no gaps is evidence the schedule and signing path are healthy, not evidence of predictive edge, trading performance, or "true" independence.
-- Gaps count against maturity, not around it: missed runs, `workflow_dispatch` backfills, and any non-`PREFIX_OK`/`ROOTS_EQUAL` verdict are visible in `OBSERVATIONS.md`'s append-only history and in this repo's own Actions run log — nothing here is trimmed to look cleaner than it is.
+The schedule requests one observation every six hours. The longest interval between published observations in this snapshot was **14 hours 33 minutes**, from August 27 at 23:46 UTC to August 28 at 14:19 UTC. The index measures what was recorded. Actions history is needed to determine why any interval occurred or whether a manual run contributed. [Observation workflow and run history](https://github.com/szl-holdings/szl-quant-witness/actions/workflows/observe.yml)
 
-Practically: cite this repo today as "a second script, in the same org, corroborating the ledger head — REPORTED, single-operator" and revisit that language as real history accumulates. It does not become "independent third-party verification" merely by staying up.
+A verified `PREFIX_OK` records agreement between the two tree views for that observation. The engine and observer share one operator and a Rekor key pin. The evidence supports single-operator corroboration at the recorded times. Trading performance, continuous uptime and independent third-party operation each require separate evidence.
 
 ## Verify an observation
 
