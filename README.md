@@ -25,6 +25,10 @@ Every szl-quant witness receipt states the same residual limit: *one observer, n
 
 A split view — Rekor showing this observer a different history than it showed the engine — becomes **signed evidence** with an alarming verdict (`SPLIT_VIEW`, `LOG_REGRESSED`, `LEDGER_BINDING_MISMATCH`) and a red workflow run, not an invisible possibility.
 
+## Scope and data boundary
+
+The repository provides cross-witness gossip for the szl-quant ledger (generation 5). The estate is advisory research, paper-only, and not financial advice. Observations are REPORTED network reads of a public git remote and the Rekor API at observation time. Whether the repository is non-clinical is UNKNOWN; patient-data and PHI handling are also unstated.
+
 ## Honesty labels & limits
 
 Observations are **REPORTED**: network reads of a public git remote and the Rekor API at observation time; every checkable claim (note signatures, consistency proof) is replayed offline *before* signing. Stated plainly: both repos live in one GitHub org under one maintainer — this adds a second vantage point, schedule, and key, **not** a second operator. The Rekor pin is shared with the observed repo; a wrong pin blinds both observers but cannot forge Rekor's signatures.
@@ -48,6 +52,14 @@ A verified `PREFIX_OK` records agreement between the two tree views for that obs
 ## Verify an observation
 
 Each observation is a standard DSSE envelope over an in-toto Statement. Independent verification (including cross-checking observations against the engine's own witness receipts) ships in szl-quant's `verify/verify.mjs` — see that repo's README. Quick standalone signature check:
+
+## What this is NOT
+
+- It is not a second operator. Both repositories are in one GitHub org under one maintainer; the repository adds a second vantage point, schedule, and key.
+- It does not have a separate Rekor pin. The pin is shared with the observed repository, so a wrong pin blinds both observers, although it cannot forge Rekor's signatures.
+- A verified PREFIX_OK is not evidence beyond agreement between the two tree views for that observation. The evidence supports single-operator corroboration at the recorded times.
+- It is not evidence of trading performance, continuous uptime, or independent third-party operation. Each requires separate evidence.
+- The observation index does not explain scheduling intervals or manual contributions. Actions history is needed to determine why an interval occurred or whether a manual run contributed.
 
 ```bash
 node --input-type=module -e "
