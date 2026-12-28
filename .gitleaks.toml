@@ -17,3 +17,10 @@ paths = [
   '''^keys/engine_pubkey\.json$''',
   '''^test/fixtures/''',
 ]
+# SHA-256 digests of committed public files, matched as whole values. Update an
+# entry only when its public file changes.
+regexes = [
+  '''^c1dd1d0c79b4ec961fb0fd60e8a3f097b1b5b5b1be21e213d8edba671c76421d$''',  # keys/observer_pubkey.json
+  '''^49d229951086d3f46a66db0f0c15417811d416c0ced35ab1987f8fb773c4c9c2$''',  # keys/engine_pubkey.json
+  '''^dce5ef715502ec9f3cdfd11f8cc384b31a6141023d3e7595e9908a81cb6241bd$''',  # keys/rekor_pubkey.pem
+]
