@@ -59,3 +59,15 @@ jobs:
         run: |
           python -m pip install --require-hashes --no-deps -r requirements-verify.txt
           python -m unittest discover -s test -p 'test_*.py' -v
+      - name: Installed wheel — pinned resources and offline fixture verification
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d "$RUNNER_TEMP/installed-wheel.XXXXXX")"
+          python -m pip wheel --no-deps --wheel-dir "$work/wheels" .
+          python -m venv "$work/venv"
+          "$work/venv/bin/python" -m pip install --require-hashes --no-deps -r requirements-verify.txt
+          "$work/venv/bin/python" -m pip install --no-index --no-deps "$work"/wheels/*.whl
+          cp scripts/test_installed_wheel.py "$work/"
+          cp -R test/fixtures "$work/fixtures"
+          cd "$work"
+          "$work/venv/bin/python" -I test_installed_wheel.py -v

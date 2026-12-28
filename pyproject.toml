@@ -18,6 +18,11 @@ Repository = "https://github.com/szl-holdings/szl-quant-witness"
 
 [tool.setuptools]
 py-modules = ["verify_observation", "verify_witness"]
+packages = ["keys"]
+include-package-data = false
+
+[tool.setuptools.package-data]
+keys = ["observer_pubkey.json", "engine_pubkey.json", "rekor_pubkey.pem"]
 
 [tool.ruff]
 line-length = 120
